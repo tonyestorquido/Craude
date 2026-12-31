@@ -1,0 +1,12 @@
+{
+"name": "Gerar APK",
+"on": ["push", "workflow_dispatch"],
+"jobs": {"apk": {"runs-on": "ubuntu-latest", "steps": [
+{"uses": "actions/checkout@v4"},
+{"uses": "actions/setup-java@v4", "with": {"distribution": "temurin", "java-version": "17"}},
+{"uses": "gradle/actions/setup-gradle@v4", "with": {"gradle-version": "8.10.2"}},
+{"run": "unzip -o \"$(ls SextaFeira_v*.zip | sort -V | tail -1)\""},
+{"run": "gradle assembleDebug --stacktrace", "working-directory": "SextaFeira_Reconstruida"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "SextaFeira-APK", "path": "SextaFeira_Reconstruida/app/build/outputs/apk/debug/app-debug.apk"}}
+]}}
+}
